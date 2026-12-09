@@ -1,7 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+Route::domain(config('domain.hotel'))->group(function () {
+    require_once __DIR__ . '/web/hotel.php';
+});
 
-Route::get('/', function () {
-    return view('welcome');
+Route::domain(config('domain.restaurant'))->group(function () {
+    require_once __DIR__ . '/web/restaurant.php';
 });

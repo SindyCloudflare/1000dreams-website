@@ -27,18 +27,18 @@ class HotelPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id(FilamentPanel::HotelPanelId->value)
-            ->path(FilamentPanel::PagePrefix->value)
             ->domain(config('domain.hotel'))
+            ->path(FilamentPanel::PagePrefix->value)
             ->login()
             ->colors([
                 'primary' => Color::Amber,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->discoverResources(in: app_path('Filament/Hotel/Resources'), for: 'App\Filament\Hotel\Resources')
+            ->discoverPages(in: app_path('Filament/Hotel/Pages'), for: 'App\Filament\Hotel\Pages')
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            ->discoverWidgets(in: app_path('Filament/Hotel/Widgets'), for: 'App\Filament\Hotel\Widgets')
             ->widgets([
                 AccountWidget::class,
                 FilamentInfoWidget::class,

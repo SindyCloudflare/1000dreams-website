@@ -26,8 +26,8 @@ class RestaurantPanelProvider extends PanelProvider
     {
         return $panel
             ->id(FilamentPanel::RestaurantPanelId->value)
-            ->path(FilamentPanel::PagePrefix->value)
             ->domain(config('domain.restaurant'))
+            ->path(FilamentPanel::PagePrefix->value)
             ->colors([
                 'primary' => Color::Amber,
             ])

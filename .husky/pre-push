@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+
+PROTECTED_BRANCHES="^(main|develop)$"
+CURRENT_BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+if echo "$CURRENT_BRANCH" | grep -Eq "$PROTECTED_BRANCHES"; then
+  echo "Direct push to '$CURRENT_BRANCH' is blocked. Create a feature branch and open a pull request instead."
+  exit 1
+fi

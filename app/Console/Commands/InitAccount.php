@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Str;
+use Illuminate\Support\Str;
 
 #[Signature('app:init-account')]
 #[Description('Initialize admin account')]

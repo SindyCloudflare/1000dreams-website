@@ -22,35 +22,36 @@ class RoomsOverviewWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Room Collection')
+            ->heading('Koleksi Kamar')
             ->query(Room::query()->ordered())
             ->defaultPaginationPageOption(5)
             ->columns([
                 ImageColumn::make('image_preview')
-                    ->label('Image')
+                    ->label('Gambar')
                     ->getStateUsing(fn (Room $record): string => $record->resolvedImageUrl())
                     ->square(),
                 TextColumn::make('collection_label')
-                    ->label('Collection')
+                    ->label('Koleksi')
                     ->placeholder('—'),
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->weight('semibold'),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('Urutan')
                     ->numeric(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Aktif')
                     ->boolean(),
             ])
             ->recordActions([
                 Action::make('edit')
-                    ->label('Edit')
+                    ->label('Ubah')
                     ->icon('heroicon-o-pencil-square')
                     ->url(fn (Room $record): string => RoomResource::getUrl('edit', ['record' => $record])),
             ])
             ->headerActions([
                 Action::make('manage')
-                    ->label('Manage Rooms')
+                    ->label('Kelola Kamar')
                     ->url(RoomResource::getUrl('index')),
             ]);
     }

@@ -7,85 +7,121 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class MenuItemForm
 {
     public static function configure(Schema $schema): Schema
     {
         return $schema
+            ->columns(3)
             ->components([
-                Section::make('Dish Details')
-                    ->columns(2)
+                Group::make()
+                    ->columnSpan(['lg' => 2])
                     ->schema([
-                        TextInput::make('category_label')
-                            ->label('Category / Index Label')
-                            ->placeholder('01 / SIGNATURE')
-                            ->maxLength(255),
-                        TextInput::make('name')
-                            ->required()
-                            ->maxLength(255),
-                        Textarea::make('description')
-                            ->required()
-                            ->rows(3)
-                            ->columnSpanFull(),
-                        TextInput::make('price_label')
-                            ->label('Default Price Label')
-                            ->default('Ask for today’s price')
-                            ->required()
-                            ->maxLength(255),
-                    ]),
-                Section::make('Food Variants')
-                    ->description('Optional variants (e.g. sizes, flavours, or preparation styles). Leave empty if the dish has no variants.')
-                    ->schema([
-                        Repeater::make('variants')
-                            ->relationship('variants')
-                            ->orderColumn('sort_order')
-                            ->defaultItems(0)
-                            ->addActionLabel('Add Food Variant')
-                            ->columns(3)
+                        Section::make('Detail Hidangan')
+                            ->description('Informasi utama hidangan dan harga bawaan yang ditampilkan di menu.')
+                            ->icon(Heroicon::OutlinedClipboardDocumentList)
+                            ->columns(2)
                             ->schema([
+                                TextInput::make('category_label')
+                                    ->label('Label Kategori / Indeks')
+                                    ->placeholder('01 / SIGNATURE')
+                                    ->maxLength(255),
                                 TextInput::make('name')
-                                    ->label('Variant Name')
-                                    ->placeholder('Whole Grilled / Large / Spicy')
+                                    ->label('Nama Hidangan')
                                     ->required()
                                     ->maxLength(255),
+                                Textarea::make('description')
+                                    ->label('Deskripsi')
+                                    ->required()
+                                    ->rows(4)
+                                    ->columnSpanFull(),
                                 TextInput::make('price_label')
-                                    ->label('Variant Price Label')
-                                    ->placeholder('Leave empty to use dish default')
+                                    ->label('Label Harga Bawaan')
+                                    ->default('Ask for today’s price')
+                                    ->required()
+                                    ->maxLength(255)
+                                    ->columnSpanFull(),
+                            ]),
+                        Section::make('Varian Makanan')
+                            ->description('Varian opsional (mis. ukuran, rasa, atau cara penyajian). Kosongkan jika tidak ada varian.')
+                            ->icon(Heroicon::OutlinedSquares2x2)
+                            ->schema([
+                                Repeater::make('variants')
+                                    ->label('Varian')
+                                    ->relationship('variants')
+                                    ->orderColumn('sort_order')
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Tambah Varian Makanan')
+                                    ->collapsible()
+                                    ->cloneable()
+                                    ->itemLabel(fn (array $state): ?string => $state['name'] ?? null)
+                                    ->columns(3)
+                                    ->schema([
+                                        TextInput::make('name')
+                                            ->label('Nama Varian')
+                                            ->placeholder('Whole Grilled / Large / Spicy')
+                                            ->required()
+                                            ->maxLength(255),
+                                        TextInput::make('price_label')
+                                            ->label('Label Harga Varian')
+                                            ->placeholder('Kosongkan untuk pakai harga bawaan')
+                                            ->maxLength(255),
+                                        Toggle::make('is_active')
+                                            ->label('Aktif')
+                                            ->default(true)
+                                            ->inline(false),
+                                    ]),
+                            ]),
+                        Section::make('Foto Hidangan')
+                            ->description('Unggah foto hidangan lokal atau masukkan URL gambar cadangan.')
+                            ->icon(Heroicon::OutlinedPhoto)
+                            ->columns(2)
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->label('Unggah Foto Hidangan')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->maxSize(5120)
+                                    ->disk('public')
+                                    ->directory('restaurant/menu')
+                                    ->visibility('public')
+                                    ->columnSpanFull(),
+                                TextInput::make('image_url')
+                                    ->label('URL Gambar Cadangan')
+                                    ->prefixIcon(Heroicon::OutlinedLink)
+                                    ->url()
+                                    ->maxLength(500)
+                                    ->helperText('Digunakan jika tidak ada foto lokal yang diunggah.'),
+                                TextInput::make('image_alt')
+                                    ->label('Teks Alt Gambar')
+                                    ->placeholder('Jelaskan foto hidangan untuk aksesibilitas')
                                     ->maxLength(255),
-                                Toggle::make('is_active')
-                                    ->label('Active')
-                                    ->default(true)
-                                    ->inline(false),
                             ]),
                     ]),
-                Section::make('Media & Visibility')
-                    ->columns(2)
+                Group::make()
+                    ->columnSpan(['lg' => 1])
                     ->schema([
-                        FileUpload::make('image')
-                            ->label('Upload Dish Photo')
-                            ->image()
-                            ->disk('public')
-                            ->directory('restaurant/menu')
-                            ->visibility('public')
-                            ->columnSpanFull(),
-                        TextInput::make('image_url')
-                            ->label('Fallback Image URL')
-                            ->url()
-                            ->maxLength(500)
-                            ->helperText('Used when no local photo is uploaded.'),
-                        TextInput::make('image_alt')
-                            ->label('Image Alt Text')
-                            ->maxLength(255),
-                        TextInput::make('sort_order')
-                            ->numeric()
-                            ->default(0)
-                            ->required(),
-                        Toggle::make('is_active')
-                            ->label('Active')
-                            ->default(true),
+                        Section::make('Visibilitas & Urutan')
+                            ->description('Atur apakah hidangan ini ditampilkan dan posisinya di menu.')
+                            ->icon(Heroicon::OutlinedEye)
+                            ->schema([
+                                Toggle::make('is_active')
+                                    ->label('Aktif')
+                                    ->helperText('Hanya hidangan aktif yang ditampilkan di menu publik.')
+                                    ->default(true),
+                                TextInput::make('sort_order')
+                                    ->label('Urutan Tampil')
+                                    ->numeric()
+                                    ->minValue(0)
+                                    ->default(0)
+                                    ->required()
+                                    ->helperText('Angka lebih kecil tampil lebih dulu.'),
+                            ]),
                     ]),
             ]);
     }

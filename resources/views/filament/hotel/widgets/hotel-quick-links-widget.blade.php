@@ -1,7 +1,7 @@
 <x-filament-widgets::widget>
     <x-filament::section
-        heading="1000 Dreams Hotel Workspace"
-        description="Quick shortcuts to publish rooms, curate Little Moments, and preview the live hotel website."
+        heading="Ruang Kerja 1000 Dreams Hotel"
+        description="Pintasan cepat untuk mengelola kamar, galeri Little Moments, dan melihat pratinjau situs hotel."
         icon="heroicon-o-globe-alt"
     >
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
@@ -13,7 +13,7 @@
                 color="gray"
                 icon="heroicon-o-arrow-top-right-on-square"
             >
-                View Hotel Home
+                Lihat Beranda Hotel
             </x-filament::button>
 
             <x-filament::button
@@ -24,7 +24,7 @@
                 color="gray"
                 icon="heroicon-o-home-modern"
             >
-                View Rooms Page
+                Lihat Halaman Kamar
             </x-filament::button>
 
             <x-filament::button
@@ -33,7 +33,7 @@
                 color="primary"
                 icon="heroicon-o-plus"
             >
-                Add Room
+                Tambah Kamar
             </x-filament::button>
 
             <x-filament::button
@@ -43,7 +43,7 @@
                 outlined
                 icon="heroicon-o-photo"
             >
-                Add Moment
+                Tambah Momen
             </x-filament::button>
 
             <x-filament::button
@@ -53,7 +53,7 @@
                 outlined
                 icon="heroicon-o-phone"
             >
-                Edit Contact Info
+                Ubah Info Kontak
             </x-filament::button>
         </div>
 
@@ -66,7 +66,7 @@
                     <span><strong>Email:</strong> {{ $contact->email }}</span>
                 @endif
                 @if (filled($contact->address))
-                    <span><strong>Address:</strong> {{ $contact->address }}</span>
+                    <span><strong>Alamat:</strong> {{ $contact->address }}</span>
                 @endif
             </div>
         @endif

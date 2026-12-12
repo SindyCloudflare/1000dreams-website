@@ -21,13 +21,13 @@ class StorySlideResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Story Slides';
+    protected static ?string $navigationLabel = 'Slide Cerita';
 
-    protected static ?string $modelLabel = 'Story Slide';
+    protected static ?string $modelLabel = 'Slide Cerita';
 
-    protected static ?string $pluralModelLabel = 'Story Slides';
+    protected static ?string $pluralModelLabel = 'Slide Cerita';
 
     protected static ?int $navigationSort = 1;
 

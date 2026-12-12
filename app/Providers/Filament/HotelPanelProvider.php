@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Enums\FilamentPanel;
+use App\Enums\Role;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -15,6 +17,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\App;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class HotelPanelProvider extends PanelProvider
@@ -28,7 +31,19 @@ class HotelPanelProvider extends PanelProvider
             ->domain(config('domain.hotel'))
             ->path(FilamentPanel::PagePrefix->value)
             ->login()
+            ->bootUsing(fn () => App::setLocale('id'))
             ->sidebarCollapsibleOnDesktop()
+            ->userMenuItems([
+                Action::make('viewSite')
+                    ->label('Lihat Situs')
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->url(fn (): string => 'http://'.config('domain.hotel'), shouldOpenInNewTab: true),
+                Action::make('switchToRestaurant')
+                    ->label('Admin Restoran')
+                    ->icon('heroicon-o-arrows-right-left')
+                    ->url(fn (): string => 'http://'.config('domain.restaurant').'/'.FilamentPanel::PagePrefix->value)
+                    ->visible(fn (): bool => auth()->user()?->role === Role::SuperAdmin),
+            ])
             ->colors([
                 'primary' => Color::Amber,
             ])

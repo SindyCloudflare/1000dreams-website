@@ -22,7 +22,7 @@ class StorySlidesOverviewWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Story Slider Gallery')
+            ->heading('Galeri Slide Cerita')
             ->query(StorySlide::query()->ordered())
             ->defaultPaginationPageOption(5)
             ->columns([
@@ -31,28 +31,29 @@ class StorySlidesOverviewWidget extends TableWidget
                     ->getStateUsing(fn (StorySlide $record): string => $record->resolvedImageUrl())
                     ->square(),
                 TextColumn::make('caption')
+                    ->label('Keterangan')
                     ->weight('semibold')
                     ->placeholder('—'),
                 TextColumn::make('image_alt')
-                    ->label('Alt Text')
+                    ->label('Teks Alt')
                     ->limit(45)
                     ->placeholder('—'),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('Urutan')
                     ->numeric(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Aktif')
                     ->boolean(),
             ])
             ->recordActions([
                 Action::make('edit')
-                    ->label('Edit')
+                    ->label('Ubah')
                     ->icon('heroicon-o-pencil-square')
                     ->url(fn (StorySlide $record): string => StorySlideResource::getUrl('edit', ['record' => $record])),
             ])
             ->headerActions([
                 Action::make('manage')
-                    ->label('Manage Slides')
+                    ->label('Kelola Slide')
                     ->url(StorySlideResource::getUrl('index')),
             ]);
     }

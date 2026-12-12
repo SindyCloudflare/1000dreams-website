@@ -21,13 +21,13 @@ class GalleryItemResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Gallery';
+    protected static ?string $navigationLabel = 'Galeri';
 
-    protected static ?string $modelLabel = 'Gallery Item';
+    protected static ?string $modelLabel = 'Item Galeri';
 
-    protected static ?string $pluralModelLabel = 'Gallery Items';
+    protected static ?string $pluralModelLabel = 'Item Galeri';
 
     protected static ?int $navigationSort = 2;
 

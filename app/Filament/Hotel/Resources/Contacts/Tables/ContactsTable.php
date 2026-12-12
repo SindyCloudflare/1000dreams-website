@@ -14,17 +14,19 @@ class ContactsTable
         return $table
             ->columns([
                 TextColumn::make('contact_title')
-                    ->label('Contact Heading')
+                    ->label('Judul Kontak')
                     ->searchable(),
                 TextColumn::make('whatsapp_number')
                     ->label('WhatsApp')
                     ->searchable(),
                 TextColumn::make('address')
+                    ->label('Alamat')
                     ->limit(40),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Aktif')
                     ->boolean(),
                 TextColumn::make('updated_at')
+                    ->label('Diperbarui')
                     ->dateTime()
                     ->sortable(),
             ])

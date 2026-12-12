@@ -21,13 +21,13 @@ class MenuItemResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquares2x2;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Menu Items';
+    protected static ?string $navigationLabel = 'Menu Hidangan';
 
-    protected static ?string $modelLabel = 'Menu Item';
+    protected static ?string $modelLabel = 'Menu Hidangan';
 
-    protected static ?string $pluralModelLabel = 'Menu Items';
+    protected static ?string $pluralModelLabel = 'Menu Hidangan';
 
     protected static ?int $navigationSort = 2;
 

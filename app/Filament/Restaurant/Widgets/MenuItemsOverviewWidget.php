@@ -27,37 +27,38 @@ class MenuItemsOverviewWidget extends TableWidget
             ->defaultPaginationPageOption(5)
             ->columns([
                 ImageColumn::make('image_preview')
-                    ->label('Image')
+                    ->label('Foto')
                     ->getStateUsing(fn (MenuItem $record): string => $record->resolvedImageUrl())
                     ->square(),
                 TextColumn::make('category_label')
-                    ->label('Category')
+                    ->label('Kategori')
                     ->placeholder('—'),
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->weight('semibold'),
                 TextColumn::make('price_label')
-                    ->label('Price')
+                    ->label('Harga')
                     ->placeholder('—'),
                 TextColumn::make('variants_count')
-                    ->label('Variants')
+                    ->label('Varian')
                     ->badge()
                     ->numeric(),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('Urutan')
                     ->numeric(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Aktif')
                     ->boolean(),
             ])
             ->recordActions([
                 Action::make('edit')
-                    ->label('Edit')
+                    ->label('Ubah')
                     ->icon('heroicon-o-pencil-square')
                     ->url(fn (MenuItem $record): string => MenuItemResource::getUrl('edit', ['record' => $record])),
             ])
             ->headerActions([
                 Action::make('manage')
-                    ->label('Manage Menu')
+                    ->label('Kelola Menu')
                     ->url(MenuItemResource::getUrl('index')),
             ]);
     }

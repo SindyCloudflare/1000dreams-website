@@ -40,9 +40,9 @@ test('hotel dashboard renders custom branding and widgets without filament info 
         ->get('http://'.config('domain.hotel').'/manage')
         ->assertSuccessful()
         ->assertSee('1000 Dreams Hotel')
-        ->assertSee('Hotel Dashboard')
-        ->assertSee('1000 Dreams Hotel Workspace')
-        ->assertSee('Active Rooms')
+        ->assertSee('Dasbor Hotel')
+        ->assertSee('Ruang Kerja 1000 Dreams Hotel')
+        ->assertSee('Kamar Aktif')
         ->assertSee('1 / 2')
         ->assertDontSee('Welcome')
         ->assertDontSee('Admin Accounts')
@@ -64,8 +64,8 @@ test('hotel dashboard renders custom branding and widgets without filament info 
         ->assertOk()
         ->assertSee('1 / 2')
         ->assertSee('1 / 1')
-        ->assertSee('Active')
-        ->assertDontSee('Admin Accounts');
+        ->assertSee('Aktif')
+        ->assertDontSee('Akun Admin');
 });
 
 test('dashboard overview table widgets display ordered rooms and gallery items', function () {
@@ -104,7 +104,7 @@ test('super admin sees admin accounts stat and can manage users while hotel admi
     $this->actingAs($superAdmin)
         ->get('http://'.config('domain.hotel').'/manage')
         ->assertSuccessful()
-        ->assertSee('Admin Accounts');
+        ->assertSee('Akun Admin');
 
     $this->actingAs($superAdmin)
         ->get('http://'.config('domain.hotel').'/manage/users')

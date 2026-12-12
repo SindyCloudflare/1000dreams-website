@@ -10,6 +10,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class RoomsTable
@@ -21,33 +22,41 @@ class RoomsTable
             ->reorderable('sort_order')
             ->columns([
                 ImageColumn::make('image_preview')
-                    ->label('Image')
+                    ->label('Gambar')
                     ->getStateUsing(fn (Room $record): string => $record->resolvedImageUrl())
                     ->square(),
                 TextColumn::make('collection_label')
-                    ->label('Collection')
+                    ->label('Koleksi')
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('description')
+                    ->label('Deskripsi')
                     ->limit(50)
                     ->toggleable(),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('Urutan')
                     ->numeric()
                     ->sortable(),
                 ToggleColumn::make('is_active')
-                    ->label('Active'),
+                    ->label('Aktif'),
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                TernaryFilter::make('is_active')
+                    ->label('Status Aktif')
+                    ->placeholder('Semua kamar')
+                    ->trueLabel('Hanya aktif')
+                    ->falseLabel('Hanya nonaktif'),
             ])
+            ->emptyStateHeading('Belum ada kamar')
+            ->emptyStateDescription('Buat kamar pertama Anda untuk menampilkannya di situs hotel.')
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),

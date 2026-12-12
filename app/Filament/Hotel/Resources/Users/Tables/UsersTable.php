@@ -21,21 +21,26 @@ class UsersTable
             ->checkIfRecordIsSelectableUsing(fn (User $record): bool => auth()->id() !== $record->getKey())
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('email')
+                    ->label('Email')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('role')
+                    ->label('Peran')
                     ->badge()
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label('Dibuat')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('role')
+                    ->label('Peran')
                     ->options(Role::class),
             ])
             ->recordActions([

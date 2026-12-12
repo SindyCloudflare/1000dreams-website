@@ -22,13 +22,13 @@ class ContactResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhone;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Contact';
+    protected static ?string $navigationLabel = 'Kontak';
 
-    protected static ?string $modelLabel = 'Contact Info';
+    protected static ?string $modelLabel = 'Info Kontak';
 
-    protected static ?string $pluralModelLabel = 'Contact Info';
+    protected static ?string $pluralModelLabel = 'Info Kontak';
 
     protected static ?int $navigationSort = 3;
 

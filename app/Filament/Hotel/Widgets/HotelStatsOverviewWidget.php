@@ -33,18 +33,18 @@ class HotelStatsOverviewWidget extends StatsOverviewWidget
         $contact = Contact::query()->active()->first();
 
         $stats = [
-            Stat::make('Active Rooms', "{$activeRooms} / {$totalRooms}")
-                ->description('Published on the Rooms page')
+            Stat::make('Kamar Aktif', "{$activeRooms} / {$totalRooms}")
+                ->description('Ditampilkan di halaman Kamar')
                 ->descriptionIcon(Heroicon::OutlinedHomeModern)
                 ->color($activeRooms > 0 ? 'success' : 'warning')
                 ->url(RoomResource::getUrl('index')),
             Stat::make('Little Moments', "{$activeGallery} / {$totalGallery}")
-                ->description("{$featuredGallery} featured on homepage")
+                ->description("{$featuredGallery} unggulan di beranda")
                 ->descriptionIcon(Heroicon::OutlinedPhoto)
                 ->color($activeGallery > 0 ? 'info' : 'warning')
                 ->url(GalleryItemResource::getUrl('index')),
-            Stat::make('Contact & Map', $contact ? 'Active' : 'Missing')
-                ->description($contact?->whatsapp_number ? "WhatsApp +{$contact->whatsapp_number}" : 'Configure WhatsApp & map')
+            Stat::make('Kontak & Peta', $contact ? 'Aktif' : 'Belum Diatur')
+                ->description($contact?->whatsapp_number ? "WhatsApp +{$contact->whatsapp_number}" : 'Atur WhatsApp & peta')
                 ->descriptionIcon(Heroicon::OutlinedPhone)
                 ->color($contact ? 'success' : 'warning')
                 ->url($contact ? ContactResource::getUrl('edit', ['record' => $contact]) : ContactResource::getUrl('index')),
@@ -55,8 +55,8 @@ class HotelStatsOverviewWidget extends StatsOverviewWidget
             $hotelCount = User::query()->where('role', Role::Hotel)->count();
             $restaurantCount = User::query()->where('role', Role::Restaurant)->count();
 
-            $stats[] = Stat::make('Admin Accounts', (string) $totalUsers)
-                ->description("{$hotelCount} Hotel · {$restaurantCount} Restaurant")
+            $stats[] = Stat::make('Akun Admin', (string) $totalUsers)
+                ->description("{$hotelCount} Hotel · {$restaurantCount} Restoran")
                 ->descriptionIcon(Heroicon::OutlinedUsers)
                 ->color('primary')
                 ->url(UserResource::getUrl('index'));

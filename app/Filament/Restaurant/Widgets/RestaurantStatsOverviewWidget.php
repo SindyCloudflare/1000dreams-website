@@ -30,18 +30,18 @@ class RestaurantStatsOverviewWidget extends StatsOverviewWidget
         $itemsWithVariants = MenuItem::query()->has('variants')->count();
 
         return [
-            Stat::make('Active Story Slides', "{$activeSlides} / {$totalSlides}")
-                ->description('Auto-sliding around the table gallery')
+            Stat::make('Slide Cerita Aktif', "{$activeSlides} / {$totalSlides}")
+                ->description('Tampil otomatis di galeri cerita')
                 ->descriptionIcon(Heroicon::OutlinedPhoto)
                 ->color($activeSlides > 0 ? 'info' : 'warning')
                 ->url(StorySlideResource::getUrl('index')),
-            Stat::make('Active Menu Items', "{$activeMenuItems} / {$totalMenuItems}")
-                ->description('Published under From Our Kitchen')
+            Stat::make('Menu Hidangan Aktif', "{$activeMenuItems} / {$totalMenuItems}")
+                ->description('Ditampilkan di bagian From Our Kitchen')
                 ->descriptionIcon(Heroicon::OutlinedSquares2x2)
                 ->color($activeMenuItems > 0 ? 'success' : 'warning')
                 ->url(MenuItemResource::getUrl('index')),
-            Stat::make('Food Variants', "{$activeVariants} / {$totalVariants}")
-                ->description("{$itemsWithVariants} dishes with selectable options")
+            Stat::make('Varian Makanan', "{$activeVariants} / {$totalVariants}")
+                ->description("{$itemsWithVariants} hidangan dengan pilihan varian")
                 ->descriptionIcon(Heroicon::OutlinedTag)
                 ->color($activeVariants > 0 ? 'primary' : 'gray')
                 ->url(MenuItemResource::getUrl('index')),

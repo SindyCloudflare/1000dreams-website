@@ -21,9 +21,13 @@ class RoomResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Rooms';
+    protected static ?string $navigationLabel = 'Kamar';
+
+    protected static ?string $modelLabel = 'Kamar';
+
+    protected static ?string $pluralModelLabel = 'Kamar';
 
     protected static ?int $navigationSort = 1;
 

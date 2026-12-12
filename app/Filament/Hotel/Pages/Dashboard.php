@@ -10,7 +10,7 @@ use Filament\Pages\Dashboard as BaseDashboard;
 
 class Dashboard extends BaseDashboard
 {
-    protected static ?string $title = 'Hotel Dashboard';
+    protected static ?string $title = 'Dasbor Hotel';
 
     /**
      * @return int|array<string, ?int>

@@ -4,6 +4,32 @@
 @section('meta_description', '1000 Dream Bungalow — a relaxed coastal hideaway in Lovina, North Bali.')
 @section('title', '1000 Dream Bungalow | Lovina, Bali')
 
+@push('structured_data')
+@php
+    $hotelSchema = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'Hotel',
+        'name' => '1000 Dream Bungalow',
+        'description' => 'A relaxed coastal hideaway in Lovina, North Bali.',
+        'url' => route('hotel.home'),
+        'telephone' => filled($contact?->whatsapp_number) ? '+'.$contact->whatsapp_number : null,
+        'email' => $contact?->email,
+        'address' => filled($contact?->address) ? [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $contact->address,
+            'addressLocality' => 'Lovina',
+            'addressRegion' => 'Bali',
+            'addressCountry' => 'ID',
+        ] : null,
+        'sameAs' => array_values(array_filter([
+            $contact?->instagram_url,
+            $contact?->facebook_url,
+        ])),
+    ]);
+@endphp
+<script type="application/ld+json">{!! json_encode($hotelSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
 <main>
 <section class="hero-shell" id="home">

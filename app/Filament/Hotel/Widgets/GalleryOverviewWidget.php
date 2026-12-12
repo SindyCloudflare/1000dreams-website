@@ -22,37 +22,39 @@ class GalleryOverviewWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Little Moments Gallery')
+            ->heading('Galeri Little Moments')
             ->query(GalleryItem::query()->ordered())
             ->defaultPaginationPageOption(5)
             ->columns([
                 ImageColumn::make('image_preview')
-                    ->label('Image')
+                    ->label('Gambar')
                     ->getStateUsing(fn (GalleryItem $record): string => $record->resolvedImageUrl())
                     ->square(),
                 TextColumn::make('eyebrow')
+                    ->label('Eyebrow')
                     ->placeholder('—'),
                 TextColumn::make('title')
+                    ->label('Judul')
                     ->weight('semibold'),
                 IconColumn::make('is_featured')
-                    ->label('Featured')
+                    ->label('Unggulan')
                     ->boolean(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label('Aktif')
                     ->boolean(),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('Urutan')
                     ->numeric(),
             ])
             ->recordActions([
                 Action::make('edit')
-                    ->label('Edit')
+                    ->label('Ubah')
                     ->icon('heroicon-o-pencil-square')
                     ->url(fn (GalleryItem $record): string => GalleryItemResource::getUrl('edit', ['record' => $record])),
             ])
             ->headerActions([
                 Action::make('manage')
-                    ->label('Manage Gallery')
+                    ->label('Kelola Galeri')
                     ->url(GalleryItemResource::getUrl('index')),
             ]);
     }

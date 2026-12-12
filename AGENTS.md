@@ -24,7 +24,7 @@ Both panels are registered in `bootstrap/providers.php` and share the `/manage` 
 | Panel | Provider | Panel ID (`App\Enums\FilamentPanel`) | Domain | Discovery Namespace / Path | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Hotel | `app/Providers/Filament/HotelPanelProvider.php` | `HotelPanelId` (`'hotel'`) | `config('domain.hotel')` | `App\Filament\Hotel\{Resources,Pages,Widgets}` (`app/Filament/Hotel/`) | Marked `->default()`; has `->login()` |
-| Restaurant | `app/Providers/Filament/RestaurantPanelProvider.php` | `RestaurantPanelId` (`'restaurant'`) | `config('domain.restaurant')` | `App\Filament\Restaurant\{Resources,Pages,Widgets}` (`app/Filament/Restaurant/`) | `->login()` is not currently chained |
+| Restaurant | `app/Providers/Filament/RestaurantPanelProvider.php` | `RestaurantPanelId` (`'restaurant'`) | `config('domain.restaurant')` | `App\Filament\Restaurant\{Resources,Pages,Widgets}` (`app/Filament/Restaurant/`) | Has `->login()` |
 
 When creating Filament resources, pages, or widgets, place Hotel components in `app/Filament/Hotel/` and Restaurant components in `app/Filament/Restaurant/`.
 
@@ -69,8 +69,7 @@ When creating Filament resources, pages, or widgets, place Hotel components in `
 - **Format PHP:** `vendor/bin/pint --dirty --format agent`
 
 ## Known Caveats & Gotchas
-1. **Domain-scoped routing in tests:** Because `routes/web.php` binds all web routes to `config('domain.hotel')` and `config('domain.restaurant')`, requests without a matching host (such as `$this->get('/')` targeting `localhost`, e.g. in `tests/Feature/ExampleTest.php`) return `404`. Target a domain explicitly in tests (e.g. `http://` . `config('domain.hotel')` . `/` or `route(...)`).
-2. **Restaurant panel login:** `RestaurantPanelProvider` currently omits `->login()`; add `->login()` if direct authentication on the restaurant domain is needed.
+1. **Domain-scoped routing in tests:** Because `routes/web.php` binds all web routes to `config('domain.hotel')` and `config('domain.restaurant')`, requests without a matching host (such as `$this->get('/')` targeting `localhost`) return `404`. Target a domain explicitly in tests (e.g. `'http://' . config('domain.hotel') . '/'` or `route(...)`), as seen in `tests/Feature/ExampleTest.php`.
 
 <laravel-boost-guidelines>
 === foundation rules ===

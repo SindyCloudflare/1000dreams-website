@@ -1,5 +1,38 @@
 @extends('restaurant.layouts.app')
 
+@push('structured_data')
+@php
+    $restaurantSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Restaurant',
+        'name' => '1000 Dream Restaurant',
+        'description' => 'Discover the food, flavours and shared moments at 1000 Dream Restaurant in Lovina, North Bali.',
+        'url' => route('restaurant.home'),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'addressLocality' => 'Lovina',
+            'addressRegion' => 'Bali',
+            'addressCountry' => 'ID',
+        ],
+        'hasMenu' => [
+            '@type' => 'Menu',
+            'name' => '1000 Dream Restaurant Menu',
+            'hasMenuSection' => [
+                '@type' => 'MenuSection',
+                'name' => 'Menu Highlights',
+                'hasMenuItem' => $menuItems->values()->map(fn ($item) => array_filter([
+                    '@type' => 'MenuItem',
+                    'name' => $item->name,
+                    'description' => $item->description,
+                    'image' => $item->image_url,
+                ]))->all(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($restaurantSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
 <main>
   <!-- HERO: uses the same framed, floating-header composition as the hotel homepage -->

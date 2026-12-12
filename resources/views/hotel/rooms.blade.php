@@ -1,7 +1,30 @@
 @extends('hotel.layouts.app')
 
 @section('theme_color', '#f2ebdd')
+@section('meta_description', 'Explore the bungalow rooms and spaces at 1000 Dream Bungalow in Lovina, North Bali.')
 @section('title', 'Our Rooms | 1000 Dream Bungalow')
+
+@push('structured_data')
+@php
+    $roomsSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => '1000 Dream Bungalow Rooms',
+        'url' => route('hotel.rooms'),
+        'itemListElement' => $rooms->values()->map(fn ($room, $index) => [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'item' => array_filter([
+                '@type' => 'HotelRoom',
+                'name' => $room->name,
+                'description' => $room->short_description,
+                'image' => $room->image_url,
+            ]),
+        ])->all(),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($roomsSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @push('styles')
 <link href="{{ asset('assets/hotel/subpages.css') }}" rel="stylesheet"/>

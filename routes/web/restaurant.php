@@ -4,6 +4,10 @@
 // already grouped by domain config("domain.restaurant") in web.php
 
 use App\Http\Controllers\Restaurant\PageController;
+use App\Http\Controllers\Restaurant\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('restaurant.home');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('restaurant.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('restaurant.robots');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('restaurant.llms');

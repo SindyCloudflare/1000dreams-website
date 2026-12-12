@@ -10,6 +10,7 @@ Single-codebase, multi-domain **Laravel 13** application (`php ^8.3`, runtime PH
   - `config('domain.restaurant')` → `DOMAIN_RESTAURANT` (default: `1000dreamsrestaurant.local`)
 - `SESSION_DOMAIN=null` in `.env.example` (via `config/session.php`) keeps session cookies host-scoped per domain rather than shared across domains.
 - `app/Providers/AppServiceProvider.php` forces `URL::forceScheme('https')` in `production`.
+- `app/Http/Middleware/ForceRootUrl.php` (prepended globally in `bootstrap/app.php`) calls `URL::forceRootUrl($request->getSchemeAndHttpHost())`, updates `config('filesystems.disks.public.url')` to `{rootUrl}/storage`, and calls `Storage::forgetDisk('public')` so `url()`, `route()`, `asset()`, and `Storage::disk('public')->url()` all match the active request host and port.
 
 ### 2. Public Web Routing
 - `routes/web.php` registers all public web routes inside explicit `Route::domain(...)` groups:
@@ -57,7 +58,8 @@ When creating Filament resources, pages, or widgets, place Hotel components in `
 - `app/Console/Commands/InitAccount.php` — `app:init-account` Artisan command to initialize the super-admin account
 - `app/Providers/Filament/HotelPanelProvider.php` — Default Filament panel for hotel domain
 - `app/Providers/Filament/RestaurantPanelProvider.php` — Filament panel for restaurant domain
-- `bootstrap/providers.php` — Registers `AppServiceProvider`, `HotelPanelProvider`, `RestaurantPanelProvider`
+- `app/Http/Middleware/ForceRootUrl.php` — Global middleware forcing root URL and `public` disk URL to the active request host
+- `app/Support/WebpImageUpload.php` — Automatic WebP conversion helper for Filament image uploads
 - `.husky/pre-push` — Git hook blocking direct pushes to `main` or `develop`
 
 ## Common Commands

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Restaurant\Resources\StorySlides\Schemas;
 
+use App\Support\WebpImageUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -9,6 +10,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class StorySlideForm
 {
@@ -33,6 +35,7 @@ class StorySlideForm
                                     ->disk('public')
                                     ->directory('restaurant/story')
                                     ->visibility('public')
+                                    ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => WebpImageUpload::store($file, 'restaurant/story'))
                                     ->columnSpanFull(),
                                 TextInput::make('image_url')
                                     ->label('URL Gambar Cadangan')

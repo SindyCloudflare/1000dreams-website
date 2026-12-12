@@ -2,6 +2,7 @@
 
 namespace App\Filament\Hotel\Resources\GalleryItems\Schemas;
 
+use App\Support\WebpImageUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -9,6 +10,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class GalleryItemForm
 {
@@ -49,6 +51,7 @@ class GalleryItemForm
                                     ->disk('public')
                                     ->directory('hotel/gallery')
                                     ->visibility('public')
+                                    ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => WebpImageUpload::store($file, 'hotel/gallery'))
                                     ->columnSpanFull(),
                                 TextInput::make('image_url')
                                     ->label('URL Gambar Cadangan')

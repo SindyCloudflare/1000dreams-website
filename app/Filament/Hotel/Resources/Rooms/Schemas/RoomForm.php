@@ -2,6 +2,7 @@
 
 namespace App\Filament\Hotel\Resources\Rooms\Schemas;
 
+use App\Support\WebpImageUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -10,6 +11,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class RoomForm
 {
@@ -64,6 +66,7 @@ class RoomForm
                                     ->disk('public')
                                     ->directory('hotel/rooms')
                                     ->visibility('public')
+                                    ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => WebpImageUpload::store($file, 'hotel/rooms'))
                                     ->columnSpanFull(),
                                 TextInput::make('image_url')
                                     ->label('URL Gambar Cadangan')

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Restaurant\Resources\MenuItems\Schemas;
 
+use App\Support\WebpImageUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
@@ -11,6 +12,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class MenuItemForm
 {
@@ -90,6 +92,7 @@ class MenuItemForm
                                     ->disk('public')
                                     ->directory('restaurant/menu')
                                     ->visibility('public')
+                                    ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file): string => WebpImageUpload::store($file, 'restaurant/menu'))
                                     ->columnSpanFull(),
                                 TextInput::make('image_url')
                                     ->label('URL Gambar Cadangan')

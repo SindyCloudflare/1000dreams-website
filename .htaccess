@@ -1,0 +1,16 @@
+# Use PHP 8.5 runtime on Hostinger (CloudLinux / LiteSpeed)
+<IfModule mime_module>
+    AddHandler application/x-httpd-alt-php85 .php .php8 .phtml
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    RewriteRule ^(.*)$ /public/$1 [L]
+    RewriteRule ^(/)?$ public/index.php [L]
+</IfModule>

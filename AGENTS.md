@@ -1,3 +1,78 @@
+# 1000dreams-website
+
+Single-codebase, multi-domain **Laravel 13** application (`php ^8.3`, runtime PHP 8.4) serving two distinct brand websites (**Hotel** and **Restaurant**) and domain-scoped **Filament v5** admin panels, styled with **Tailwind CSS v4** (Vite 8) and tested with **Pest v5**.
+
+## Multi-Domain Architecture
+
+### 1. Domain Configuration
+- `config/domain.php` defines the two domains backed by environment variables (`.env.example`):
+  - `config('domain.hotel')` → `DOMAIN_HOTEL` (default: `1000dreamshotel.local`)
+  - `config('domain.restaurant')` → `DOMAIN_RESTAURANT` (default: `1000dreamsrestaurant.local`)
+- `SESSION_DOMAIN=null` in `.env.example` (via `config/session.php`) keeps session cookies host-scoped per domain rather than shared across domains.
+- `app/Providers/AppServiceProvider.php` forces `URL::forceScheme('https')` in `production`.
+- `app/Http/Middleware/ForceRootUrl.php` (prepended globally in `bootstrap/app.php`) calls `URL::forceRootUrl($request->getSchemeAndHttpHost())`, updates `config('filesystems.disks.public.url')` to `{rootUrl}/storage`, and calls `Storage::forgetDisk('public')` so `url()`, `route()`, `asset()`, and `Storage::disk('public')->url()` all match the active request host and port.
+
+### 2. Public Web Routing
+- `routes/web.php` registers all public web routes inside explicit `Route::domain(...)` groups:
+  - `Route::domain(config('domain.hotel'))` loads `routes/web/hotel.php`
+  - `Route::domain(config('domain.restaurant'))` loads `routes/web/restaurant.php`
+- There are **no** domain-agnostic web routes in `routes/web.php`. Always place hotel routes in `routes/web/hotel.php` and restaurant routes in `routes/web/restaurant.php`.
+- `bootstrap/app.php` configures `/up` for health checks and renders JSON exceptions for `api/*` or `expectsJson()` requests.
+
+### 3. Filament Admin Panels (Domain-Scoped)
+Both panels are registered in `bootstrap/providers.php` and share the `/manage` path prefix (`App\Enums\FilamentPanel::PagePrefix->value`), isolated by domain:
+
+| Panel | Provider | Panel ID (`App\Enums\FilamentPanel`) | Domain | Discovery Namespace / Path | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Hotel | `app/Providers/Filament/HotelPanelProvider.php` | `HotelPanelId` (`'hotel'`) | `config('domain.hotel')` | `App\Filament\Hotel\{Resources,Pages,Widgets}` (`app/Filament/Hotel/`) | Marked `->default()`; has `->login()` |
+| Restaurant | `app/Providers/Filament/RestaurantPanelProvider.php` | `RestaurantPanelId` (`'restaurant'`) | `config('domain.restaurant')` | `App\Filament\Restaurant\{Resources,Pages,Widgets}` (`app/Filament/Restaurant/`) | Has `->login()` |
+
+When creating Filament resources, pages, or widgets, place Hotel components in `app/Filament/Hotel/` and Restaurant components in `app/Filament/Restaurant/`.
+
+### 4. Role-Based Cross-Domain Access Control
+- `app/Enums/Role.php` defines backed string enum cases:
+  - `Role::SuperAdmin` (`'super_admin'`)
+  - `Role::Hotel` (`'hotel'`)
+  - `Role::Restaurant` (`'restaurant'`)
+- `app/Models/User.php` implements `FilamentUser::canAccessPanel(\Filament\Panel $panel): bool`:
+  - `Role::SuperAdmin` has access to all panels across both domains.
+  - `Role::Hotel` can access only the `hotel` panel (`FilamentPanel::HotelPanelId`).
+  - `Role::Restaurant` can access only the `restaurant` panel (`FilamentPanel::RestaurantPanelId`).
+- `User::$casts` casts `'role' => Role::class`, and `'role'` is in `#[Fillable([...])]`.
+- `app/Console/Commands/InitAccount.php` (`php artisan app:init-account`) seeds/initializes the default `Role::SuperAdmin` user (`pointone@true.com`).
+
+### 5. Conventions for Separating Hotel vs. Restaurant Features
+- **Routes:** Add hotel routes only in `routes/web/hotel.php` and restaurant routes only in `routes/web/restaurant.php`.
+- **Controllers:** Organize into `app/Http/Controllers/Hotel/...` and `app/Http/Controllers/Restaurant/...`.
+- **Views & Assets:** Organize Blade views into `resources/views/hotel/...` and `resources/views/restaurant/...` with separate layouts and Vite entry points in `vite.config.js` when frontends diverge.
+- **Admin Panels:** Place Filament classes under `app/Filament/Hotel/` or `app/Filament/Restaurant/`.
+
+## Key Files & Structure
+- `config/domain.php` — Domain environment bindings (`hotel`, `restaurant`)
+- `routes/web.php` — Top-level `Route::domain(...)` router
+- `routes/web/hotel.php` — Hotel public web routes
+- `routes/web/restaurant.php` — Restaurant public web routes
+- `app/Enums/FilamentPanel.php` — Shared panel path prefix (`manage`) and panel IDs (`hotel`, `restaurant`)
+- `app/Enums/Role.php` — User role enum (`SuperAdmin`, `Hotel`, `Restaurant`)
+- `app/Models/User.php` — Authenticatable user + `canAccessPanel()` authorization
+- `app/Console/Commands/InitAccount.php` — `app:init-account` Artisan command to initialize the super-admin account
+- `app/Providers/Filament/HotelPanelProvider.php` — Default Filament panel for hotel domain
+- `app/Providers/Filament/RestaurantPanelProvider.php` — Filament panel for restaurant domain
+- `app/Http/Middleware/ForceRootUrl.php` — Global middleware forcing root URL and `public` disk URL to the active request host
+- `app/Support/WebpImageUpload.php` — Automatic WebP conversion helper for Filament image uploads
+- `.husky/pre-push` — Git hook blocking direct pushes to `main` or `develop`
+
+## Common Commands
+- **Initial setup:** `composer run setup`
+- **Initialize super-admin account:** `php artisan app:init-account`
+- **Dev server:** `composer run dev` (runs `php artisan dev`)
+- **Frontend build / watch:** `npm run build` / `npm run dev` (Vite 8 + `@tailwindcss/vite`)
+- **Run tests:** `composer run test` or `php artisan test --compact` / `vendor/bin/pest`
+- **Format PHP:** `vendor/bin/pint --dirty --format agent`
+
+## Known Caveats & Gotchas
+1. **Domain-scoped routing in tests:** Because `routes/web.php` binds all web routes to `config('domain.hotel')` and `config('domain.restaurant')`, requests without a matching host (such as `$this->get('/')` targeting `localhost`) return `404`. Target a domain explicitly in tests (e.g. `'http://' . config('domain.hotel') . '/'` or `route(...)`), as seen in `tests/Feature/ExampleTest.php`.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

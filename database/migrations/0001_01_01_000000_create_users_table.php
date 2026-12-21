@@ -19,10 +19,10 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', [
-                Role::SUPER_ADMIN->value,
-                Role::HOTEL->value,
-                Role::RESTAURANT->value
-            ])->default(Role::SUPER_ADMIN->value);
+                Role::SuperAdmin->value,
+                Role::Hotel->value,
+                Role::Restaurant->value
+            ])->default(Role::SuperAdmin->value);
             $table->rememberToken();
             $table->timestamps();
         });

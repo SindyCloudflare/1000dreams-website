@@ -1,0 +1,58 @@
+/* Shared subpage styles */
+.subpage-header{position:relative;top:auto;width:calc(100% - 56px);max-width:1440px;margin:14px auto 0;border-radius:24px 12px 24px 12px;z-index:20}
+.subpage-main{width:min(1260px,calc(100% - 56px));margin:34px auto 90px}
+.subpage-intro{padding:22px;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center;background:#eeeee3;border-radius:34px 18px 34px 18px}
+.subpage-intro-image{height:360px;position:relative;min-width:0}.subpage-intro-image img{border-radius:24px 12px 24px 12px}
+.subpage-stamp{position:absolute;left:-13px;top:-13px;width:78px;height:78px;border:3px solid #f8f7ef;border-radius:50%;display:grid;place-content:center;text-align:center;background:#71875e;color:#fff;font:600 17px var(--heading);line-height:.85}.subpage-stamp small{font:600 7px var(--body);letter-spacing:.18em;margin-top:5px}
+.subpage-intro-copy{padding:20px clamp(8px,2vw,28px) 20px 0}.subpage-intro-copy .eyebrow{margin-bottom:15px}.subpage-intro-copy h1{font:600 clamp(42px,5vw,64px)/.98 var(--heading);letter-spacing:-.04em;margin:0 0 18px;color:#29342a}.subpage-intro-copy h1 em,.subpage-section-heading h2 em,.restaurant-note h2 em{color:#758b73;font-weight:400}.subpage-intro-copy>p:not(.eyebrow){max-width:440px;color:#72766a;font-size:13px;line-height:1.8;margin:0 0 23px}
+.room-list-section{padding-top:72px}.subpage-section-heading{text-align:center;margin-bottom:30px}.subpage-section-heading .eyebrow{margin-bottom:9px}.subpage-section-heading h2,.restaurant-note h2{font:600 clamp(36px,4.5vw,52px)/1.02 var(--heading);letter-spacing:-.03em;margin:0 0 10px;color:#29342a}.subpage-section-heading>p:last-child,
+.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.room-card{overflow:hidden;background:#fffefa;border:1px solid rgba(41,57,43,.07);border-radius:24px 14px 24px 14px;box-shadow:0 12px 32px rgba(33,48,34,.07);transition:transform .25s,border-radius .25s,box-shadow .25s}.room-card:hover{transform:translateY(-4px);border-radius:14px 24px 14px 24px;box-shadow:0 18px 38px rgba(33,48,34,.12)}.room-card>img{height:220px}.room-card-content{padding:17px 18px 19px}.room-number{font-size:8px!important;letter-spacing:.17em;color:#8b927e!important;font-weight:700}.room-card h3{font:600 23px var(--heading);margin:6px 0;color:#30372e}.room-card-content>p:not(.room-number){font-size:11px;line-height:1.6;color:#77786e;min-height:36px}.room-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8e6dc;padding-top:13px;margin-top:13px;font-size:10px;font-weight:700;color:#536b55}.room-link span{font-size:16px}
+
+@media(max-width:800px){.subpage-header{width:calc(100% - 32px);height:76px;padding-inline:20px}.subpage-main{width:calc(100% - 32px)}.subpage-intro{gap:22px;padding:16px}.subpage-intro-image{height:280px}.room-grid{gap:13px}.room-card>img{height:170px}}
+@media(max-width:620px){.subpage-header{height:68px;padding-inline:14px}.subpage-header .brand{min-width:0}.subpage-header .brand-mark{font-size:25px}.subpage-header .brand-copy b{font-size:9px}.subpage-header .main-nav{display:none}.subpage-header .header-cta{font-size:9px;min-height:38px}.subpage-main{margin-top:16px;margin-bottom:60px}.subpage-intro{grid-template-columns:1fr;gap:18px;padding:13px;border-radius:24px 14px 24px 14px}.subpage-intro-image{height:220px}.subpage-intro-copy{padding:4px 8px 12px}.subpage-intro-copy h1{font-size:44px}.room-list-section{padding-top:48px}.room-grid{grid-template-columns:1fr;gap:14px}.room-card{display:grid;grid-template-columns:118px minmax(0,1fr)}.room-card>img{height:100%;min-height:170px}.room-card-content{padding:12px}.room-card h3{font-size:20px}.room-card-content>p:not(.room-number){min-height:0;font-size:10px;margin:6px 0}.room-link{font-size:9px;margin-top:9px;padding-top:9px}}
+
+/* Restaurant menu cards */
+.menu-section{padding-top:74px}
+.menu-heading{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:28px}
+.menu-heading .eyebrow{margin-bottom:10px}
+.menu-heading h2{font:600 clamp(38px,4.6vw,56px)/.98 var(--heading);letter-spacing:-.035em;color:#29342a;margin:0}
+.menu-heading h2 em{color:#758b73;font-weight:400}
+.menu-intro{max-width:390px;color:#77786e;font-size:13px;line-height:1.8;margin:0 0 5px}
+.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.menu-card{overflow:hidden;background:#fffefa;border:1px solid rgba(41,57,43,.08);border-radius:20px 12px 20px 12px;box-shadow:0 10px 28px rgba(33,48,34,.055);transition:transform .22s,border-radius .22s,box-shadow .22s}
+.menu-card:hover{transform:translateY(-4px);border-radius:12px 20px 12px 20px;box-shadow:0 16px 32px rgba(33,48,34,.11)}
+.menu-card-image{height:175px;position:relative;overflow:hidden;background:#e5e7dc}
+.menu-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.menu-card:hover .menu-card-image img{transform:scale(1.045)}
+.menu-tag{position:absolute;left:12px;top:12px;padding:6px 9px;border-radius:30px;background:rgba(255,254,250,.92);color:#536b55;font-size:8px;font-weight:700;letter-spacing:.13em}
+.menu-card-content{padding:14px 15px 13px}
+.menu-card h3{font:600 19px/1.15 var(--heading);color:#30372e;margin:0 0 7px}
+.menu-card-content>p{font-size:11px;line-height:1.55;color:#77786e;min-height:48px;margin:0 0 12px}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e9e7de;padding-top:11px;color:#536b55;font-size:10px;font-weight:700}
+.menu-card-footer a{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#71875e;color:#fff;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.menu-card-footer a:hover{transform:translateX(2px);background:#293d30}
+.menu-disclaimer{font-size:10px;color:#929286;text-align:right;margin:14px 2px 0}
+@media(max-width:900px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-card-image{height:190px}}
+@media(max-width:620px){.menu-section{padding-top:48px}.menu-heading{display:block;margin-bottom:20px}.menu-intro{margin-top:13px}.menu-grid{gap:12px}.menu-card{border-radius:16px 10px 16px 10px}.menu-card-image{height:130px}.menu-card-content{padding:11px}.menu-card h3{font-size:16px}.menu-card-content>p{font-size:10px;min-height:58px}.menu-card-footer{font-size:9px}.menu-card-footer a{width:26px;height:26px}}
+
+
+/* Shared soft-corner treatment for the dining and room pages */
+.subpage-intro,
+.room-card,
+.menu-card,
+.subpage-intro-image,
+.subpage-intro-image img{
+  border-radius:28px 18px 28px 18px;
+}
+.subpage-intro{overflow:hidden}
+.subpage-intro-image{overflow:hidden}
+.room-card{overflow:hidden}
+@media(max-width:620px){
+  .subpage-intro,.room-card,.menu-card,.subpage-intro-image,.subpage-intro-image img{
+    border-radius:20px 14px 20px 14px;
+  }
+}
+
+
+/* REVISION: subpage navigation scrolls naturally with the page; intro stamp removed. */
+.subpage-header{position:relative!important;top:auto!important}

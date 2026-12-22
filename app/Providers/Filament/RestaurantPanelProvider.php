@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Enums\FilamentPanel;
 use App\Enums\Role;
+use App\Filament\Restaurant\Pages\Auth\Login as RestaurantLogin;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -28,7 +29,7 @@ class RestaurantPanelProvider extends PanelProvider
             ->id(FilamentPanel::RestaurantPanelId->value)
             ->domain(config('domain.restaurant'))
             ->path(FilamentPanel::PagePrefix->value)
-            ->login()
+            ->login(RestaurantLogin::class)
             ->brandName('1000 Dreams Restaurant')
             ->colors([
                 'primary' => Color::Amber,

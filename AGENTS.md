@@ -11,6 +11,11 @@ Single-codebase, multi-domain **Laravel 13** application (`php ^8.3`, runtime PH
 - `SESSION_DOMAIN=null` in `.env.example` (via `config/session.php`) keeps session cookies host-scoped per domain rather than shared across domains.
 - `app/Providers/AppServiceProvider.php` forces `URL::forceScheme('https')` in `production`.
 - `app/Http/Middleware/ForceRootUrl.php` (prepended globally in `bootstrap/app.php`) calls `URL::forceRootUrl($request->getSchemeAndHttpHost())`, updates `config('filesystems.disks.public.url')` to `{rootUrl}/storage`, and calls `Storage::forgetDisk('public')` so `url()`, `route()`, `asset()`, and `Storage::disk('public')->url()` all match the active request host and port.
+- `config/turnstile.php` — Cloudflare Turnstile configuration (`enabled`, `site_key`, `secret_key`, `verify_url`), controlled via `TURNSTILE_ENABLED`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` env vars.
+- `app/Support/Turnstile.php` — Turnstile verification helper; `Turnstile::verify(?string $token): bool` posts to Cloudflare's `/siteverify` endpoint and returns `true`/`false` (fail-closed when disabled or misconfigured).
+- `app/Filament/Hotel/Pages/Auth/Login.php` — Custom Hotel login page with Turnstile hidden field + verification in `authenticate()`.
+- `app/Filament/Restaurant/Pages/Auth/Login.php` — Custom Restaurant login page with Turnstile hidden field + verification in `authenticate()`.
+- Both `HotelPanelProvider` and `RestaurantPanelProvider` use `->login(CustomLogin::class)` and register the Turnstile JS script via `FilamentView::registerRenderHook(PanelsRenderHook::HEAD_END, ...)`.
 
 ### 2. Public Web Routing
 - `routes/web.php` registers all public web routes inside explicit `Route::domain(...)` groups:
@@ -60,6 +65,7 @@ When creating Filament resources, pages, or widgets, place Hotel components in `
 - `app/Providers/Filament/RestaurantPanelProvider.php` — Filament panel for restaurant domain
 - `app/Http/Middleware/ForceRootUrl.php` — Global middleware forcing root URL and `public` disk URL to the active request host
 - `app/Support/WebpImageUpload.php` — Automatic WebP conversion helper for Filament image uploads
+- `app/Support/Turnstile.php` — Cloudflare Turnstile verification helper
 - `.husky/pre-push` — Git hook blocking direct pushes to `main` or `develop`
 
 ## Common Commands

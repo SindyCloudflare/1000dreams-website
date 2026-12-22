@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Enums\FilamentPanel;
 use App\Enums\Role;
+use App\Filament\Hotel\Pages\Auth\Login as HotelLogin;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -30,7 +31,7 @@ class HotelPanelProvider extends PanelProvider
             ->brandName('1000 Dreams Hotel')
             ->domain(config('domain.hotel'))
             ->path(FilamentPanel::PagePrefix->value)
-            ->login()
+            ->login(HotelLogin::class)
             ->bootUsing(fn () => App::setLocale('id'))
             ->sidebarCollapsibleOnDesktop()
             ->userMenuItems([

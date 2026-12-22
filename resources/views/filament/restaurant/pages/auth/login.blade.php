@@ -17,6 +17,8 @@
                     input.dispatchEvent(new Event('change', { bubbles: true }));
                 }
 
+                let turnstileWidgetId = null;
+
                 window.onTurnstileLoad = function () {
                     const container = document.getElementById('turnstile-widget');
 
@@ -24,7 +26,15 @@
                         return;
                     }
 
-                    window.turnstile.render(container, {
+                    if (turnstileWidgetId !== null) {
+                        try {
+                            window.turnstile.remove(turnstileWidgetId);
+                        } catch (error) {}
+
+                        turnstileWidgetId = null;
+                    }
+
+                    turnstileWidgetId = window.turnstile.render(container, {
                         sitekey: @js(config('turnstile.site_key')),
                         callback: function (token) {
                             setTurnstileToken(token);
@@ -37,6 +47,11 @@
                         },
                     });
                 };
+
+                window.addEventListener('turnstile-reset', function () {
+                    setTurnstileToken('');
+                    window.onTurnstileLoad();
+                });
             </script>
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
         @endif

@@ -380,7 +380,7 @@
     <a class="footer-back-top" href="#top" data-text="restaurant_footer_back">Back to top ↑</a>
   </div>
   <div class="restaurant-footer-bottom">
-    <p data-text="restaurant_footer_copy">© 1000 Dream Restaurant. Good food and slow moments in North Bali.</p>
+    <p data-text="restaurant_footer_copy">© 1000 Dream Restaurant. Good food and slow moments in North Bali. · <a href="{{ request()->getScheme().'://'.config('domain.hotel') }}" target="_blank" rel="noopener">1000 Dream Bungalow</a></p>
     <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer">Tripadvisor</a>
   </div>
 </footer>

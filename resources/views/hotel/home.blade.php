@@ -171,7 +171,7 @@
       <script async src="https://www.jscache.com/wejs?wtype=certificateOfExcellence&amp;uniq=288&amp;locationId=2287530&amp;lang=en_US&amp;year=2020&amp;display_version=2" data-loadtrk="" onload="this.loadtrk=true"></script>
     </div>
   </div>
-</div><p>© 1000 Dream Bungalow. A little paradise in North Bali.</p><a href="#top">Back to top ↑</a></footer>
+</div><p>© 1000 Dream Bungalow. A little paradise in North Bali. · <a href="{{ request()->getScheme().'://'.config('domain.restaurant') }}" target="_blank" rel="noopener">1000 Dream Restaurant</a></p><a href="#top">Back to top ↑</a></footer>
 @endsection
 
 @push('scripts')

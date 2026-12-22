@@ -31,11 +31,34 @@ class Login extends BaseLogin
         $data = $this->form->getState();
 
         if (! Turnstile::verify($data['turnstile_response'] ?? null)) {
+            $this->resetTurnstile();
+
             throw ValidationException::withMessages([
                 'data.turnstile_response' => __('The security verification failed. Please try again.'),
             ]);
         }
 
-        return parent::authenticate();
+        try {
+            $response = parent::authenticate();
+        } catch (ValidationException $exception) {
+            $this->resetTurnstile();
+
+            throw $exception;
+        }
+
+        if ($response === null) {
+            $this->resetTurnstile();
+        }
+
+        return $response;
+    }
+
+    protected function resetTurnstile(): void
+    {
+        if (is_array($this->data)) {
+            $this->data['turnstile_response'] = null;
+        }
+
+        $this->dispatch('turnstile-reset');
     }
 }

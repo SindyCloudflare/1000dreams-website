@@ -27,7 +27,7 @@
 @endpush
 
 @push('styles')
-<link href="{{ asset('assets/hotel/subpages.css') }}" rel="stylesheet"/>
+<link href="{{ asset('assets/hotel/subpages.css') }}?v={{ filemtime(public_path('assets/hotel/subpages.css')) }}" rel="stylesheet"/>
 @endpush
 
 @section('content')

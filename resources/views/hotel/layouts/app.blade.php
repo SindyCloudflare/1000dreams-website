@@ -34,9 +34,130 @@
 <link href="{{ asset('assets/hotel/style.css') }}" rel="stylesheet"/>
 @stack('styles')
 @stack('structured_data')
+<style>
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  visibility: hidden;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.9);
+  padding: 1rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.lightbox.open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.lightbox img.lightbox-image {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.lightbox.open img.lightbox-image {
+  transform: scale(1);
+  opacity: 1;
+}
+.lightbox .lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+.lightbox .lightbox-close:hover {
+  background: rgba(0,0,0,0.9);
+}
+.lightbox .lightbox-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+  pointer-events: none;
+}
+</style>
 </head>
 <body>
 @yield('content')
 @stack('scripts')
+<script>
+(function(){
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '\
+    <button class="lightbox-close" aria-label="Close">&times;</button>\
+    <img class="lightbox-image" alt="Zoomed image">\
+    <p class="lightbox-caption"></p>\
+  ';
+  document.body.appendChild(lightbox);
+
+  var closeBtn = lightbox.querySelector('.lightbox-close');
+  var lightboxImg = lightbox.querySelector('.lightbox-image');
+  var caption = lightbox.querySelector('.lightbox-caption');
+
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    caption.textContent = alt || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function(){
+      lightboxImg.src = '';
+      caption.textContent = '';
+    }, 400);
+  }
+
+  document.querySelectorAll('img[data-zoomable]').forEach(function(img){
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var src = img.getAttribute('src');
+      var dataImage = img.getAttribute('data-image');
+      // data-image is a key/identifier, not a URL — only use it if it looks like an absolute URL
+      if (! src && dataImage && /^https?:\/\//i.test(dataImage)) {
+        src = dataImage;
+      }
+      openLightbox(src, img.getAttribute('alt'));
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
 </body>
 </html>

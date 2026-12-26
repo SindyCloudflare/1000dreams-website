@@ -5,6 +5,7 @@ namespace App\Filament\Hotel\Resources\Rooms;
 use App\Filament\Hotel\Resources\Rooms\Pages\CreateRoom;
 use App\Filament\Hotel\Resources\Rooms\Pages\EditRoom;
 use App\Filament\Hotel\Resources\Rooms\Pages\ListRooms;
+use App\Filament\Hotel\Resources\Rooms\RelationManagers\FacilitiesRelationManager;
 use App\Filament\Hotel\Resources\Rooms\Schemas\RoomForm;
 use App\Filament\Hotel\Resources\Rooms\Tables\RoomsTable;
 use App\Models\Hotel\Room;
@@ -21,7 +22,7 @@ class RoomResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
+    protected static string|UnitEnum|null $navigationGroup = 'Akomodasi';
 
     protected static ?string $navigationLabel = 'Kamar';
 
@@ -46,7 +47,7 @@ class RoomResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            FacilitiesRelationManager::class,
         ];
     }
 

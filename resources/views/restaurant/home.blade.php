@@ -59,9 +59,15 @@
       </div>
     </header>
 
-    <img class="hero-bg" data-image="restaurant_hero_image"
-      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=88"
-      alt="Warmly lit restaurant dining room with tables set for dinner" data-alt="restaurant_hero_alt">
+    @if ($heroSlides->isNotEmpty())
+        <img class="hero-bg" data-image="restaurant_hero_image" data-zoomable
+          src="{{ $heroSlides->first()->resolvedImageUrl() }}"
+          alt="{{ $heroSlides->first()->image_alt ?: 'Warmly lit restaurant dining room with tables set for dinner' }}"/>
+    @else
+        <img class="hero-bg" data-image="restaurant_hero_image" data-zoomable
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=88"
+          alt="Warmly lit restaurant dining room with tables set for dinner"/>
+    @endif
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="eyebrow light" data-text="restaurant_hero_eyebrow">GOOD FOOD · SLOW MOMENTS · LOVINA</p>
@@ -111,7 +117,7 @@
       <div class="story-slides-track" data-story-track>
         @foreach($displayStorySlides as $slideIndex => $slide)
           <figure class="story-slide{{ $slideIndex === 0 ? ' is-active' : '' }}" data-story-slide aria-hidden="{{ $slideIndex === 0 ? 'false' : 'true' }}">
-            <img data-image="{{ $slide['image_key'] }}" src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" data-alt="{{ $slide['alt_key'] }}">
+            <img data-image="{{ $slide['image_key'] }}" data-zoomable src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" data-alt="{{ $slide['alt_key'] }}">
             @if(filled($slide['caption']))
               <figcaption data-text="{{ $slide['caption_key'] }}">{{ $slide['caption'] }}</figcaption>
             @endif
@@ -239,7 +245,7 @@
           $firstVariantPrice = !empty($dish['variants']) ? $dish['variants'][0]['price_label'] : $dish['price_label'];
         @endphp
         <article class="restaurant-dish-card" data-dish-card>
-          <div class="dish-image"><img data-image="{{ $dish['image_key'] }}" src="{{ $dish['image'] }}" alt="{{ $dish['alt'] }}" data-alt="{{ $dish['alt_key'] }}"></div>
+          <div class="dish-image"><img data-image="{{ $dish['image_key'] }}" data-zoomable src="{{ $dish['image'] }}" alt="{{ $dish['alt'] }}" data-alt="{{ $dish['alt_key'] }}"></div>
           <div class="dish-copy">
             <p class="dish-index" data-text="{{ $dish['index_key'] }}">{{ $dish['category_label'] }}</p>
             <h3 data-text="{{ $dish['name_key'] }}">{{ $dish['name'] }}</h3>
@@ -272,11 +278,38 @@
       <p class="section-lead" data-text="restaurant_moments_description">A glimpse of the plates, people and places that make time around the table special.</p>
     </div>
     <div class="restaurant-gallery">
-      <figure class="gallery-item gallery-item-tall"><img data-image="restaurant_moment_image_1" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Restaurant interior ready for guests" data-alt="restaurant_moment_alt_1"><figcaption data-text="restaurant_moment_caption_1">A place to gather</figcaption></figure>
-      <figure class="gallery-item"><img data-image="restaurant_moment_image_2" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared food on a table" data-alt="restaurant_moment_alt_2"><figcaption data-text="restaurant_moment_caption_2">Fresh from the kitchen</figcaption></figure>
-      <figure class="gallery-item"><img data-image="restaurant_moment_image_3" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85" alt="Cosy restaurant table setting" data-alt="restaurant_moment_alt_3"><figcaption data-text="restaurant_moment_caption_3">Evenings around the table</figcaption></figure>
-      <figure class="gallery-item"><img data-image="restaurant_moment_image_4" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Fresh ingredients prepared for a meal" data-alt="restaurant_moment_alt_4"><figcaption data-text="restaurant_moment_caption_4">A little island freshness</figcaption></figure>
-      <figure class="gallery-item"><img data-image="restaurant_moment_image_5" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Restaurant dining room in warm evening light" data-alt="restaurant_moment_alt_5"><figcaption data-text="restaurant_moment_caption_5">Made for lingering</figcaption></figure>
+      @php
+        $momentCaptions = [
+          'A place to gather',
+          'Fresh from the kitchen',
+          'Evenings around the table',
+          'A little island freshness',
+          'Made for lingering',
+        ];
+        $momentFallbacks = [
+          'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85',
+        ];
+        $momentAlts = [
+          'Restaurant interior ready for guests',
+          'Freshly prepared food on a table',
+          'Cosy restaurant table setting',
+          'Fresh ingredients prepared for a meal',
+          'Restaurant dining room in warm evening light',
+        ];
+      @endphp
+      @foreach ($momentCaptions as $index => $caption)
+        @php
+          $moment = $momentItems->get($index);
+          $momentImage = $moment?->resolvedImageUrl() ?? ($momentFallbacks[$index] ?? null);
+          $momentAlt = $moment?->image_alt ?? ($momentAlts[$index] ?? 'Restaurant moment');
+          $momentTall = $index === 0 ? ' gallery-item-tall' : '';
+        @endphp
+        <figure class="gallery-item{{ $momentTall }}"><img data-image="restaurant_moment_image_{{ $index + 1 }}" data-zoomable src="{{ $momentImage }}" alt="{{ $momentAlt }}" data-alt="restaurant_moment_alt_{{ $index + 1 }}"><figcaption data-text="restaurant_moment_caption_{{ $index + 1 }}">{{ $caption }}</figcaption></figure>
+      @endforeach
     </div>
     <p class="gallery-note" data-text="restaurant_gallery_note">Good food, familiar faces and moments worth keeping.</p>
   </section>

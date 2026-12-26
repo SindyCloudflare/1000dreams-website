@@ -10,6 +10,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Notifications\Notification;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -20,6 +21,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Spatie\ResponseCache\Facades\ResponseCache;
 
 class RestaurantPanelProvider extends PanelProvider
 {
@@ -46,6 +48,17 @@ class RestaurantPanelProvider extends PanelProvider
                     ->icon('heroicon-o-arrows-right-left')
                     ->url(fn (): string => 'http://'.config('domain.hotel').'/'.FilamentPanel::PagePrefix->value)
                     ->visible(fn (): bool => auth()->user()?->role === Role::SuperAdmin),
+                Action::make('purgeCache')
+                    ->label('Bersihkan Cache')
+                    ->icon('heroicon-o-arrow-path')
+                    ->action(function (): void {
+                        ResponseCache::clear();
+
+                        Notification::make()
+                            ->title('Cache halaman berhasil dibersihkan')
+                            ->success()
+                            ->send();
+                    }),
             ])
             ->discoverResources(in: app_path('Filament/Restaurant/Resources'), for: 'App\Filament\Restaurant\Resources')
             ->discoverPages(in: app_path('Filament/Restaurant/Pages'), for: 'App\Filament\Restaurant\Pages')

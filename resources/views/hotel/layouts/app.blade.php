@@ -53,6 +53,7 @@
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  display: flex;
 }
 .lightbox img.lightbox-image {
   max-width: 95vw;

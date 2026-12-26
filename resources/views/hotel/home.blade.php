@@ -50,16 +50,44 @@
 <button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" id="menuToggle"><span></span><span></span></button>
 </div>
 </header>
-<img alt="Ocean waves along the coast of Bali" class="hero-bg" data-image="hero" data-zoomable src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=2200&amp;q=88"/>
-<div class="hero-shade"></div>
-<div class="hero-content">
-<p class="eyebrow light">A QUIETER CORNER OF NORTH BALI</p>
-<h1 data-text="hero_title">A quieter<br/><em>edge of the sea.</em></h1>
-<p class="hero-intro" data-text="hero_description">A peaceful coastal hideaway shaped by warm Balinese hospitality, gentle ocean days and thoughtful dining.</p>
-<div class="hero-actions">
-<a class="button button-light" href="#experiences">Discover our place <span>↗</span></a>
-</div>
-</div>
+@if ($heroSlides->isNotEmpty())
+    <div class="hero-slideshow">
+        @foreach ($heroSlides as $index => $slide)
+            <div class="hero-slide{{ $loop->first ? ' is-active' : '' }}" data-hero-slide="{{ $loop->index }}">
+                <img alt="{{ $slide->image_alt ?: 'Ocean waves along the coast of Bali' }}" class="hero-bg" data-image="hero_{{ $loop->index }}" data-zoomable src="{{ $slide->resolvedImageUrl() }}"/>
+                <div class="hero-shade"></div>
+                <div class="hero-content">
+                    <p class="eyebrow light">A QUIETER CORNER OF NORTH BALI</p>
+                    <h1 data-text="hero_title">A quieter<br/><em>edge of the sea.</em></h1>
+                    <p class="hero-intro" data-text="hero_description">A peaceful coastal hideaway shaped by warm Balinese hospitality, gentle ocean days and thoughtful dining.</p>
+                    <div class="hero-actions">
+                        <a class="button button-light" href="#experiences">Discover our place <span>↗</span></a>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+        @if ($heroSlides->count() > 1)
+            <button class="hero-slide-prev" aria-label="Previous slide">‹</button>
+            <button class="hero-slide-next" aria-label="Next slide">›</button>
+            <div class="hero-slide-dots">
+                @foreach ($heroSlides as $index => $slide)
+                    <button class="hero-slide-dot{{ $loop->first ? ' is-active' : '' }}" data-hero-dot="{{ $loop->index }}" aria-label="Go to slide {{ $loop->iteration }}"></button>
+                @endforeach
+            </div>
+        @endif
+    </div>
+@else
+    <img alt="Ocean waves along the coast of Bali" class="hero-bg" data-image="hero" data-zoomable src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=2200&amp;q=88"/>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+        <p class="eyebrow light">A QUIETER CORNER OF NORTH BALI</p>
+        <h1 data-text="hero_title">A quieter<br/><em>edge of the sea.</em></h1>
+        <p class="hero-intro" data-text="hero_description">A peaceful coastal hideaway shaped by warm Balinese hospitality, gentle ocean days and thoughtful dining.</p>
+        <div class="hero-actions">
+            <a class="button button-light" href="#experiences">Discover our place <span>↗</span></a>
+        </div>
+    </div>
+@endif
 <div class="hero-caption"><span>1000 DREAM BUNGALOW</span><i></i><span>LOVINA · NORTH BALI</span></div>
 </section>
 <section class="experience-section section-wrap" id="experiences">
@@ -71,19 +99,23 @@
 </p>
 </div>
 <div class="featured-grid">
+@php
+    $roomsExperience = $experienceCards->get(0);
+    $activitiesExperience = $experienceCards->get(1);
+@endphp
 <a class="featured-card" href="{{ route('hotel.rooms') }}">
-<img alt="Warm tropical bungalow bedroom" data-image="home_image_2" data-zoomable src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/>
+<img alt="{{ $roomsExperience?->image_alt ?: 'Warm tropical bungalow bedroom' }}" data-image="home_image_2" data-zoomable src="{{ $roomsExperience?->resolvedImageUrl() ?? 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=900&amp;q=85' }}"/>
 <div class="featured-card-body"><h3 data-text="featured_card_h3_1">Our Rooms</h3><p data-text="featured_card_body_p_1">Find a comfortable space for your time in Lovina.</p><span class="feature-pill">View room types <b>→</b></span></div>
 </a>
 <a class="featured-card" href="#activities">
-<img alt="Outdoor activities and experiences in Bali" data-image="home_image_4" data-zoomable src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/>
+<img alt="{{ $activitiesExperience?->image_alt ?: 'Outdoor activities and experiences in Bali' }}" data-image="home_image_4" data-zoomable src="{{ $activitiesExperience?->resolvedImageUrl() ?? 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=85' }}"/>
 <div class="featured-card-body"><h3 data-text="featured_card_h3_3">Our Activities</h3><p data-text="featured_card_body_p_3">Little moments and activities to enjoy during your stay.</p><span class="feature-pill">Explore activities <b>→</b></span></div>
 </a>
 </div>
 </section>
 <section class="story-section section-wrap" id="story">
 <div class="story-copy"><p class="eyebrow">A PLACE TO FEEL AT HOME</p><h2 data-text="story_title">Find your place in the sun.</h2><p data-text="story_text">Set along the peaceful coast of Lovina, 1000 Dream Bungalow brings together warm Balinese hospitality, relaxed stays and thoughtful dining. Come for a little escape, stay for the moments that make it memorable.</p><a class="button button-outline" href="#location">A little about us <span>↗</span></a></div>
-<div class="story-photo"><img alt="A calm and welcoming bungalow room" data-image="story" data-zoomable src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/><div class="photo-caption">A WARM WELCOME IN LOVINA <span>01 / 03</span></div></div>
+<div class="story-photo"><img alt="{{ $storyContent?->image_alt ?: 'A calm and welcoming bungalow room' }}" data-image="story" data-zoomable src="{{ $storyContent?->resolvedImageUrl() ?? 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=1400&amp;q=85' }}"/><div class="photo-caption">A WARM WELCOME IN LOVINA <span>01 / 03</span></div></div>
 </section>
 <section class="features-band" id="stay">
 <div class="feature"><span class="feature-icon">⌂</span><h3 data-text="feature_h3_1">Comfortable stays</h3><p data-text="feature_p_1">Unwind in a relaxed setting made for rest.</p></div>
@@ -92,7 +124,7 @@
 <div class="feature"><span class="feature-icon">⌖</span><h3 data-text="feature_h3_4">Lovina location</h3><p data-text="feature_p_4">A peaceful base to discover the north coast.</p></div>
 </section>
 <section class="offer-section section-wrap">
-<div class="offer-image"><img alt="A peaceful pool surrounded by tropical greenery" data-image="offer" data-zoomable src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/></div>
+<div class="offer-image"><img alt="{{ $offerContent?->image_alt ?: 'A peaceful pool surrounded by tropical greenery' }}" data-image="offer" data-zoomable src="{{ $offerContent?->resolvedImageUrl() ?? 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&amp;fit=crop&amp;w=1400&amp;q=85' }}"/></div>
 <div class="offer-copy"><p class="eyebrow light">MAKE TIME FOR YOURSELF</p><h2 data-text="stay_title">Make a little more room for slow days.</h2><p data-text="stay_description">Planning a longer escape? Get in touch with our team and let us help you plan your stay.</p><a class="button button-light" href="{{ $contact?->whatsappUrl() ?? 'https://wa.me/6281339748844' }}" rel="noopener" target="_blank">Enquire with us <span>↗</span></a></div>
 </section>
 <section class="activities-section section-wrap" id="activities">
@@ -176,4 +208,73 @@
 
 @push('scripts')
 <script src="{{ asset('assets/hotel/site.js') }}"></script>
+@if ($heroSlides->count() > 1)
+<script>
+(function () {
+  var slides = document.querySelectorAll('[data-hero-slide]');
+  var dots = document.querySelectorAll('[data-hero-dot]');
+  var prevBtn = document.querySelector('.hero-slide-prev');
+  var nextBtn = document.querySelector('.hero-slide-next');
+  var current = 0;
+  var total = slides.length;
+  var interval;
+
+  function showSlide(index) {
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle('is-active', i === index);
+    });
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('is-active', i === index);
+    });
+
+    current = index;
+  }
+
+  function nextSlide() {
+    showSlide(current + 1);
+  }
+
+  function startInterval() {
+    interval = setInterval(nextSlide, 5000);
+  }
+
+  function stopInterval() {
+    clearInterval(interval);
+  }
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      var idx = parseInt(dot.getAttribute('data-hero-dot'), 10);
+      showSlide(idx);
+      stopInterval();
+      startInterval();
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      showSlide(current - 1);
+      stopInterval();
+      startInterval();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      showSlide(current + 1);
+      stopInterval();
+      startInterval();
+    });
+  }
+
+  showSlide(0);
+  startInterval();
+})();
+</script>
+@endif
 @endpush

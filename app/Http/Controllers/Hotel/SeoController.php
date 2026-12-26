@@ -40,6 +40,18 @@ class SeoController extends Controller
                 ],
             ];
 
+            foreach (Room::query()->active()->ordered()->with(['activeFacilities'])->get() as $room) {
+                $latestFacilityUpdate = $room->activeFacilities->max('updated_at');
+                $roomLastMod = collect([$room->updated_at, $latestFacilityUpdate])->filter()->max();
+
+                $urls[] = [
+                    'loc' => route('hotel.room', $room),
+                    'lastmod' => $roomLastMod ? Carbon::parse($roomLastMod)->toAtomString() : now()->toAtomString(),
+                    'changefreq' => 'weekly',
+                    'priority' => '0.8',
+                ];
+            }
+
             return view('seo.sitemap', ['urls' => $urls])->render();
         });
 

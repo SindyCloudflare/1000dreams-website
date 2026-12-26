@@ -70,7 +70,8 @@ When creating Filament resources, pages, or widgets, place Hotel components in `
 
 ## Common Commands
 - **Initial setup:** `composer run setup`
-- **Initialize super-admin account:** `php artisan app:init-account`
+- **Initialize super-admin account:** `php artisan app:init-account` (options: `--email`, `--name`, `--password`, `--role`)
+- **Reset a user password:** `php artisan app:reset-password --email=...` (options: `--email` required, `--password`, `--role`)
 - **Dev server:** `composer run dev` (runs `php artisan dev`)
 - **Frontend build / watch:** `npm run build` / `npm run dev` (Vite 8 + `@tailwindcss/vite`)
 - **Run tests:** `composer run test` or `php artisan test --compact` / `vendor/bin/pest`

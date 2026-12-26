@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\RestaurantHomeSection;
+use App\Models\Restaurant\HomeSection;
 use App\Models\Restaurant\MenuItem;
 use App\Models\Restaurant\StorySlide;
 use Illuminate\Database\Seeder;
@@ -9,7 +11,7 @@ use Illuminate\Database\Seeder;
 class RestaurantSeeder extends Seeder
 {
     /**
-     * Seed the initial restaurant story slides and menu items
+     * Seed the initial restaurant story slides, home sections, and menu items
      * matching the static prototype defaults.
      */
     public function run(): void
@@ -113,6 +115,61 @@ class RestaurantSeeder extends Seeder
                     $variant,
                 );
             }
+        }
+
+        // Home sections (hero image, moments gallery)
+        $homeSections = [
+            // Hero image
+            [
+                'section' => RestaurantHomeSection::Hero->value,
+                'image_url' => 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=88',
+                'image_alt' => 'Warmly lit restaurant dining room with tables set for dinner',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            // Moments gallery items
+            [
+                'section' => RestaurantHomeSection::Moments->value,
+                'image_url' => 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',
+                'image_alt' => 'Restaurant interior ready for guests',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'section' => RestaurantHomeSection::Moments->value,
+                'image_url' => 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85',
+                'image_alt' => 'Freshly prepared food on a table',
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'section' => RestaurantHomeSection::Moments->value,
+                'image_url' => 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85',
+                'image_alt' => 'Cosy restaurant table setting',
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'section' => RestaurantHomeSection::Moments->value,
+                'image_url' => 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85',
+                'image_alt' => 'Fresh ingredients prepared for a meal',
+                'sort_order' => 4,
+                'is_active' => true,
+            ],
+            [
+                'section' => RestaurantHomeSection::Moments->value,
+                'image_url' => 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85',
+                'image_alt' => 'Restaurant dining room in warm evening light',
+                'sort_order' => 5,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($homeSections as $section) {
+            HomeSection::query()->updateOrCreate(
+                ['section' => $section['section'], 'sort_order' => $section['sort_order']],
+                $section,
+            );
         }
     }
 }

@@ -7,6 +7,7 @@ use App\Models\Hotel\Contact;
 use App\Models\Hotel\GalleryItem;
 use App\Models\Hotel\HomeSection;
 use App\Models\Hotel\Room;
+use App\Models\Hotel\RoomFacility;
 use Illuminate\Database\Seeder;
 
 class HotelSeeder extends Seeder
@@ -51,10 +52,36 @@ class HotelSeeder extends Seeder
         ];
 
         foreach ($rooms as $room) {
-            Room::query()->updateOrCreate(
+            $roomModel = Room::query()->updateOrCreate(
                 ['name' => $room['name']],
                 $room,
             );
+
+            $facilities = [
+                [
+                    'title' => 'King-size wooden bed',
+                    'description' => 'Handcrafted teak bed dressed in breathable cotton linens for restful island sleep.',
+                    'image_url' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85',
+                    'image_alt' => 'King-size wooden bed with soft linens',
+                    'sort_order' => 1,
+                    'is_active' => true,
+                ],
+                [
+                    'title' => 'Private garden terrace',
+                    'description' => 'A shaded outdoor seating nook surrounded by tropical palms for slow mornings.',
+                    'image_url' => 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=900&q=85',
+                    'image_alt' => 'Private terrace overlooking tropical garden',
+                    'sort_order' => 2,
+                    'is_active' => true,
+                ],
+            ];
+
+            foreach ($facilities as $facility) {
+                RoomFacility::query()->updateOrCreate(
+                    ['room_id' => $roomModel->id, 'sort_order' => $facility['sort_order']],
+                    $facility,
+                );
+            }
         }
 
         $galleryItems = [

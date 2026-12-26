@@ -32,4 +32,15 @@ class PageController extends Controller
             'contact' => Contact::query()->active()->first(),
         ]);
     }
+
+    public function room(Room $room): View
+    {
+        abort_unless($room->is_active, 404);
+
+        return view('hotel.room', [
+            'room' => $room,
+            'facilities' => $room->activeFacilities()->get(),
+            'contact' => Contact::query()->active()->first(),
+        ]);
+    }
 }

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('hotel.home');
 Route::get('/rooms', [PageController::class, 'rooms'])->name('hotel.rooms');
+Route::get('/room/{room}', [PageController::class, 'room'])->name('hotel.room');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('hotel.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('hotel.robots');
 Route::get('/llms.txt', [SeoController::class, 'llms'])->name('hotel.llms');

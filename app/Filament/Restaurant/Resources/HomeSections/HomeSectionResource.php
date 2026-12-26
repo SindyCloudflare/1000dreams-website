@@ -23,13 +23,13 @@ class HomeSectionResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten Situs';
 
-    protected static ?string $navigationLabel = 'Halaman Utama Restoran';
+    protected static ?string $navigationLabel = 'Halaman Utama';
 
     protected static ?string $modelLabel = 'Bagian Halaman Utama Restoran';
 
     protected static ?string $pluralModelLabel = 'Bagian Halaman Utama Restoran';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'image_alt';
 

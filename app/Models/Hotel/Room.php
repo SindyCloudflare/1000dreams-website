@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
@@ -37,6 +38,24 @@ class Room extends Model
             'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * @return HasMany<RoomFacility, $this>
+     */
+    public function facilities(): HasMany
+    {
+        return $this->hasMany(RoomFacility::class, 'room_id')
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<RoomFacility, $this>
+     */
+    public function activeFacilities(): HasMany
+    {
+        return $this->facilities()->where('is_active', true);
     }
 
     /**
